@@ -1124,7 +1124,7 @@ mod tests {
             "a-name-longer-than-the-buffer".parse::<Arch>(),
             Err(ParseArchError)
         );
-        assert!(!format!("{ParseArchError}").is_empty());
+        assert_eq!(format!("{ParseArchError}"), "unknown DPS architecture");
     }
 
     #[test]
