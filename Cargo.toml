@@ -1,0 +1,18 @@
+[package]
+name = "gptguid"
+version = "0.1.0"
+edition = "2024"
+# Edition 2024; also needs core::error::Error (1.81), inline const (1.79)
+# and statics read in const contexts (1.83).
+rust-version = "1.85"
+description = "Lookup table and helpers for GPT partition type GUIDs, including the Discoverable Partitions Specification"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/glaxxi/libgptguid"
+documentation = "https://docs.rs/gptguid"
+readme = "README.md"
+keywords = ["gpt", "guid", "uuid", "partition", "dps"]
+categories = ["no-std", "no-std::no-alloc", "os::linux-apis", "filesystem"]
+# Python bytecode caches; .gitignore only applies once files are tracked.
+exclude = ["**/__pycache__", "**/*.pyc"]
+
+[dependencies]

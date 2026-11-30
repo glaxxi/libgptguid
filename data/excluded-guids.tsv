@@ -1,0 +1,13 @@
+# GPT partition types deliberately left out of partition-types.tsv.
+#
+# They appear in upstream tables, but no authoritative source could be
+# found for them online (checked 2026-11). tools/gen-types.py rejects
+# these GUIDs in the table and --verify does not report them as missing.
+#
+# Columns (tab-separated): guid, upstream name, reason.
+guid	upstream_name	reason
+0311fc50-01ca-4725-ad77-9adbb20ace98	Acronis Secure Zone	only a user report on the gptfdisk mailing list; nothing from Acronis
+77719a0c-a4a0-11e3-a47e-000c29745a24	VMware Virsto	only third-party partition dumps; no VMware documentation
+bbba6df5-f46f-4a89-8f59-8765b2727503	SoftRAID Cache	only Japanese Wikipedia; not seen in SoftRAID output
+2644bcc0-f36a-4792-9533-1738bed53ee3	Android PG1FS	a single device partition dump
+dd7c91e9-38c9-45c5-8a12-4a80f7e14057	Android PG2FS	a single device partition dump

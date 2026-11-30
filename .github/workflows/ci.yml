@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  lint:
+    name: fmt, clippy, docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -W clippy::pedantic
+      - run: cargo doc --no-deps
+
+  test:
+    name: test (${{ matrix.rust }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.85 is rust-version in Cargo.toml.
+        rust: [stable, "1.85"]
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - run: rustup default ${{ matrix.rust }}
+      # Not strict: the runner's systemd is older than the table's systemd
+      # 260 source, so tests/systemd.rs only reports names it lacks.
+      # tests/generated.rs runs tools/gen-types.py --check with the
+      # runner's python3.
+      - run: cargo test
+
+  generator:
+    name: table cross-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Every GUID the runner's systemd-id128 and sfdisk know must be in
+      # the table.
+      - run: python3 tools/gen-types.py --verify
+
+  no-std:
+    name: no_std (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [thumbv7em-none-eabi, x86_64-unknown-none]
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - run: rustup default stable
+      - run: cargo build --release --target ${{ matrix.target }}
+
+  package:
+    name: cargo package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      # Builds the crate from the packaged files, catching anything
+      # exclude drops that the build needs.
+      - run: cargo package

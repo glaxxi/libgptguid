@@ -1,0 +1,380 @@
+# GPT partition types: the source of truth for src/types.rs.
+# Regenerate with tools/gen-types.py after editing; see README.md.
+#
+# Columns (tab-separated; "-" means none):
+#   const        Rust constant name in gptguid::types
+#   guid         partition type GUID, lowercase, string order
+#   name         canonical kebab-case name
+#   os           gptguid::Os variant
+#   dps          y if part of the Discoverable Partitions Specification
+#   arch, part   gptguid::Arch / ArchPart variants for arch-specific DPS types
+#   aliases      comma-separated extra names accepted by by_name()
+#   description  human-readable description
+#
+# Sources: systemd-id128 show --uuid (systemd 260), the gpt crate 4.1.0,
+# sfdisk --label gpt --list-types (util-linux 2.42) and parttypes.cc
+# (gptfdisk 1.0.10), cross-checked online; the newest entries come from
+# upstream gptfdisk, util-linux and Wikipedia (2026-11). Types that exist
+# upstream but are deliberately left out are listed in excluded-guids.tsv.
+const	guid	name	os	dps	arch	part	aliases	description
+ROOT_ALPHA	6523f8ae-3eb1-4e2a-a05a-18b695ae656f	root-alpha	Linux	y	Alpha	Root	-	Root Partition (Alpha)
+ROOT_ALPHA_VERITY	fc56d9e9-e6e5-4c06-be32-e74407ce09a5	root-alpha-verity	Linux	y	Alpha	RootVerity	-	Root Verity Partition (Alpha)
+ROOT_ALPHA_VERITY_SIG	d46495b7-a053-414f-80f7-700c99921ef8	root-alpha-verity-sig	Linux	y	Alpha	RootVeritySig	-	Root Verity Signature Partition (Alpha)
+USR_ALPHA	e18cf08c-33ec-4c0d-8246-c6c6fb3da024	usr-alpha	Linux	y	Alpha	Usr	-	/usr Partition (Alpha)
+USR_ALPHA_VERITY	8cce0d25-c0d0-4a44-bd87-46331bf1df67	usr-alpha-verity	Linux	y	Alpha	UsrVerity	-	/usr Verity Partition (Alpha)
+USR_ALPHA_VERITY_SIG	5c6e1c76-076a-457a-a0fe-f3b4cd21ce6e	usr-alpha-verity-sig	Linux	y	Alpha	UsrVeritySig	-	/usr Verity Signature Partition (Alpha)
+ROOT_ARC	d27f46ed-2919-4cb8-bd25-9531f3c16534	root-arc	Linux	y	Arc	Root	-	Root Partition (ARC)
+ROOT_ARC_VERITY	24b2d975-0f97-4521-afa1-cd531e421b8d	root-arc-verity	Linux	y	Arc	RootVerity	-	Root Verity Partition (ARC)
+ROOT_ARC_VERITY_SIG	143a70ba-cbd3-4f06-919f-6c05683a78bc	root-arc-verity-sig	Linux	y	Arc	RootVeritySig	-	Root Verity Signature Partition (ARC)
+USR_ARC	7978a683-6316-4922-bbee-38bff5a2fecc	usr-arc	Linux	y	Arc	Usr	-	/usr Partition (ARC)
+USR_ARC_VERITY	fca0598c-d880-4591-8c16-4eda05c7347c	usr-arc-verity	Linux	y	Arc	UsrVerity	-	/usr Verity Partition (ARC)
+USR_ARC_VERITY_SIG	94f9a9a1-9971-427a-a400-50cb297f0f35	usr-arc-verity-sig	Linux	y	Arc	UsrVeritySig	-	/usr Verity Signature Partition (ARC)
+ROOT_ARM	69dad710-2ce4-4e3c-b16c-21a1d49abed3	root-arm	Linux	y	Arm	Root	-	Root Partition (32-bit ARM)
+ROOT_ARM_VERITY	7386cdf2-203c-47a9-a498-f2ecce45a2d6	root-arm-verity	Linux	y	Arm	RootVerity	-	Root Verity Partition (32-bit ARM)
+ROOT_ARM_VERITY_SIG	42b0455f-eb11-491d-98d3-56145ba9d037	root-arm-verity-sig	Linux	y	Arm	RootVeritySig	-	Root Verity Signature Partition (32-bit ARM)
+USR_ARM	7d0359a3-02b3-4f0a-865c-654403e70625	usr-arm	Linux	y	Arm	Usr	-	/usr Partition (32-bit ARM)
+USR_ARM_VERITY	c215d751-7bcd-4649-be90-6627490a4c05	usr-arm-verity	Linux	y	Arm	UsrVerity	-	/usr Verity Partition (32-bit ARM)
+USR_ARM_VERITY_SIG	d7ff812f-37d1-4902-a810-d76ba57b975a	usr-arm-verity-sig	Linux	y	Arm	UsrVeritySig	-	/usr Verity Signature Partition (32-bit ARM)
+ROOT_ARM64	b921b045-1df0-41c3-af44-4c6f280d3fae	root-arm64	Linux	y	Arm64	Root	-	Root Partition (64-bit ARM/AArch64)
+ROOT_ARM64_VERITY	df3300ce-d69f-4c92-978c-9bfb0f38d820	root-arm64-verity	Linux	y	Arm64	RootVerity	-	Root Verity Partition (64-bit ARM/AArch64)
+ROOT_ARM64_VERITY_SIG	6db69de6-29f4-4758-a7a5-962190f00ce3	root-arm64-verity-sig	Linux	y	Arm64	RootVeritySig	-	Root Verity Signature Partition (64-bit ARM/AArch64)
+USR_ARM64	b0e01050-ee5f-4390-949a-9101b17104e9	usr-arm64	Linux	y	Arm64	Usr	-	/usr Partition (64-bit ARM/AArch64)
+USR_ARM64_VERITY	6e11a4e7-fbca-4ded-b9e9-e1a512bb664e	usr-arm64-verity	Linux	y	Arm64	UsrVerity	-	/usr Verity Partition (64-bit ARM/AArch64)
+USR_ARM64_VERITY_SIG	c23ce4ff-44bd-4b00-b2d4-b41b3419e02a	usr-arm64-verity-sig	Linux	y	Arm64	UsrVeritySig	-	/usr Verity Signature Partition (64-bit ARM/AArch64)
+ROOT_IA64	993d8d3d-f80e-4225-855a-9daf8ed7ea97	root-ia64	Linux	y	Ia64	Root	-	Root Partition (Itanium/IA-64)
+ROOT_IA64_VERITY	86ed10d5-b607-45bb-8957-d350f23d0571	root-ia64-verity	Linux	y	Ia64	RootVerity	-	Root Verity Partition (Itanium/IA-64)
+ROOT_IA64_VERITY_SIG	e98b36ee-32ba-4882-9b12-0ce14655f46a	root-ia64-verity-sig	Linux	y	Ia64	RootVeritySig	-	Root Verity Signature Partition (Itanium/IA-64)
+USR_IA64	4301d2a6-4e3b-4b2a-bb94-9e0b2c4225ea	usr-ia64	Linux	y	Ia64	Usr	-	/usr Partition (Itanium/IA-64)
+USR_IA64_VERITY	6a491e03-3be7-4545-8e38-83320e0ea880	usr-ia64-verity	Linux	y	Ia64	UsrVerity	-	/usr Verity Partition (Itanium/IA-64)
+USR_IA64_VERITY_SIG	8de58bc2-2a43-460d-b14e-a76e4a17b47f	usr-ia64-verity-sig	Linux	y	Ia64	UsrVeritySig	-	/usr Verity Signature Partition (Itanium/IA-64)
+ROOT_LOONGARCH64	77055800-792c-4f94-b39a-98c91b762bb6	root-loongarch64	Linux	y	LoongArch64	Root	-	Root Partition (LoongArch 64-bit)
+ROOT_LOONGARCH64_VERITY	f3393b22-e9af-4613-a948-9d3bfbd0c535	root-loongarch64-verity	Linux	y	LoongArch64	RootVerity	-	Root Verity Partition (LoongArch 64-bit)
+ROOT_LOONGARCH64_VERITY_SIG	5afb67eb-ecc8-4f85-ae8e-ac1e7c50e7d0	root-loongarch64-verity-sig	Linux	y	LoongArch64	RootVeritySig	-	Root Verity Signature Partition (LoongArch 64-bit)
+USR_LOONGARCH64	e611c702-575c-4cbe-9a46-434fa0bf7e3f	usr-loongarch64	Linux	y	LoongArch64	Usr	-	/usr Partition (LoongArch 64-bit)
+USR_LOONGARCH64_VERITY	f46b2c26-59ae-48f0-9106-c50ed47f673d	usr-loongarch64-verity	Linux	y	LoongArch64	UsrVerity	-	/usr Verity Partition (LoongArch 64-bit)
+USR_LOONGARCH64_VERITY_SIG	b024f315-d330-444c-8461-44bbde524e99	usr-loongarch64-verity-sig	Linux	y	LoongArch64	UsrVeritySig	-	/usr Verity Signature Partition (LoongArch 64-bit)
+ROOT_MIPS	e9434544-6e2c-47cc-bae2-12d6deafb44c	root-mips	Linux	y	Mips	Root	-	Root Partition (32-bit MIPS big-endian)
+ROOT_MIPS_VERITY	7a430799-f711-4c7e-8e5b-1d685bd48607	root-mips-verity	Linux	y	Mips	RootVerity	-	Root Verity Partition (32-bit MIPS big-endian)
+ROOT_MIPS_VERITY_SIG	bba210a2-9c5d-45ee-9e87-ff2ccbd002d0	root-mips-verity-sig	Linux	y	Mips	RootVeritySig	-	Root Verity Signature Partition (32-bit MIPS big-endian)
+USR_MIPS	773b2abc-2a99-4398-8bf5-03baac40d02b	usr-mips	Linux	y	Mips	Usr	-	/usr Partition (32-bit MIPS big-endian)
+USR_MIPS_VERITY	6e5a1bc8-d223-49b7-bca8-37a5fcceb996	usr-mips-verity	Linux	y	Mips	UsrVerity	-	/usr Verity Partition (32-bit MIPS big-endian)
+USR_MIPS_VERITY_SIG	97ae158d-f216-497b-8057-f7f905770f54	usr-mips-verity-sig	Linux	y	Mips	UsrVeritySig	-	/usr Verity Signature Partition (32-bit MIPS big-endian)
+ROOT_MIPS64	d113af76-80ef-41b4-bdb6-0cff4d3d4a25	root-mips64	Linux	y	Mips64	Root	-	Root Partition (64-bit MIPS big-endian)
+ROOT_MIPS64_VERITY	579536f8-6a33-4055-a95a-df2d5e2c42a8	root-mips64-verity	Linux	y	Mips64	RootVerity	-	Root Verity Partition (64-bit MIPS big-endian)
+ROOT_MIPS64_VERITY_SIG	43ce94d4-0f3d-4999-8250-b9deafd98e6e	root-mips64-verity-sig	Linux	y	Mips64	RootVeritySig	-	Root Verity Signature Partition (64-bit MIPS big-endian)
+USR_MIPS64	57e13958-7331-4365-8e6e-35eeee17c61b	usr-mips64	Linux	y	Mips64	Usr	-	/usr Partition (64-bit MIPS big-endian)
+USR_MIPS64_VERITY	81cf9d90-7458-4df4-8dcf-c8a3a404f09b	usr-mips64-verity	Linux	y	Mips64	UsrVerity	-	/usr Verity Partition (64-bit MIPS big-endian)
+USR_MIPS64_VERITY_SIG	05816ce2-dd40-4ac6-a61d-37d32dc1ba7d	usr-mips64-verity-sig	Linux	y	Mips64	UsrVeritySig	-	/usr Verity Signature Partition (64-bit MIPS big-endian)
+ROOT_MIPS_LE	37c58c8a-d913-4156-a25f-48b1b64e07f0	root-mips-le	Linux	y	MipsLe	Root	-	Root Partition (32-bit MIPS little-endian)
+ROOT_MIPS_LE_VERITY	d7d150d2-2a04-4a33-8f12-16651205ff7b	root-mips-le-verity	Linux	y	MipsLe	RootVerity	-	Root Verity Partition (32-bit MIPS little-endian)
+ROOT_MIPS_LE_VERITY_SIG	c919cc1f-4456-4eff-918c-f75e94525ca5	root-mips-le-verity-sig	Linux	y	MipsLe	RootVeritySig	-	Root Verity Signature Partition (32-bit MIPS little-endian)
+USR_MIPS_LE	0f4868e9-9952-4706-979f-3ed3a473e947	usr-mips-le	Linux	y	MipsLe	Usr	-	/usr Partition (32-bit MIPS little-endian)
+USR_MIPS_LE_VERITY	46b98d8d-b55c-4e8f-aab3-37fca7f80752	usr-mips-le-verity	Linux	y	MipsLe	UsrVerity	-	/usr Verity Partition (32-bit MIPS little-endian)
+USR_MIPS_LE_VERITY_SIG	3e23ca0b-a4bc-4b4e-8087-5ab6a26aa8a9	usr-mips-le-verity-sig	Linux	y	MipsLe	UsrVeritySig	-	/usr Verity Signature Partition (32-bit MIPS little-endian)
+ROOT_MIPS64_LE	700bda43-7a34-4507-b179-eeb93d7a7ca3	root-mips64-le	Linux	y	Mips64Le	Root	-	Root Partition (64-bit MIPS little-endian)
+ROOT_MIPS64_LE_VERITY	16b417f8-3e06-4f57-8dd2-9b5232f41aa6	root-mips64-le-verity	Linux	y	Mips64Le	RootVerity	-	Root Verity Partition (64-bit MIPS little-endian)
+ROOT_MIPS64_LE_VERITY_SIG	904e58ef-5c65-4a31-9c57-6af5fc7c5de7	root-mips64-le-verity-sig	Linux	y	Mips64Le	RootVeritySig	-	Root Verity Signature Partition (64-bit MIPS little-endian)
+USR_MIPS64_LE	c97c1f32-ba06-40b4-9f22-236061b08aa8	usr-mips64-le	Linux	y	Mips64Le	Usr	-	/usr Partition (64-bit MIPS little-endian)
+USR_MIPS64_LE_VERITY	3c3d61fe-b5f3-414d-bb71-8739a694a4ef	usr-mips64-le-verity	Linux	y	Mips64Le	UsrVerity	-	/usr Verity Partition (64-bit MIPS little-endian)
+USR_MIPS64_LE_VERITY_SIG	f2c2c7ee-adcc-4351-b5c6-ee9816b66e16	usr-mips64-le-verity-sig	Linux	y	Mips64Le	UsrVeritySig	-	/usr Verity Signature Partition (64-bit MIPS little-endian)
+ROOT_PARISC	1aacdb3b-5444-4138-bd9e-e5c2239b2346	root-parisc	Linux	y	Parisc	Root	-	Root Partition (HPPA/PA-RISC)
+ROOT_PARISC_VERITY	d212a430-fbc5-49f9-a983-a7feef2b8d0e	root-parisc-verity	Linux	y	Parisc	RootVerity	-	Root Verity Partition (HPPA/PA-RISC)
+ROOT_PARISC_VERITY_SIG	15de6170-65d3-431c-916e-b0dcd8393f25	root-parisc-verity-sig	Linux	y	Parisc	RootVeritySig	-	Root Verity Signature Partition (HPPA/PA-RISC)
+USR_PARISC	dc4a4480-6917-4262-a4ec-db9384949f25	usr-parisc	Linux	y	Parisc	Usr	-	/usr Partition (HPPA/PA-RISC)
+USR_PARISC_VERITY	5843d618-ec37-48d7-9f12-cea8e08768b2	usr-parisc-verity	Linux	y	Parisc	UsrVerity	-	/usr Verity Partition (HPPA/PA-RISC)
+USR_PARISC_VERITY_SIG	450dd7d1-3224-45ec-9cf2-a43a346d71ee	usr-parisc-verity-sig	Linux	y	Parisc	UsrVeritySig	-	/usr Verity Signature Partition (HPPA/PA-RISC)
+ROOT_PPC	1de3f1ef-fa98-47b5-8dcd-4a860a654d78	root-ppc	Linux	y	Ppc	Root	-	Root Partition (32-bit PowerPC)
+ROOT_PPC_VERITY	98cfe649-1588-46dc-b2f0-add147424925	root-ppc-verity	Linux	y	Ppc	RootVerity	-	Root Verity Partition (32-bit PowerPC)
+ROOT_PPC_VERITY_SIG	1b31b5aa-add9-463a-b2ed-bd467fc857e7	root-ppc-verity-sig	Linux	y	Ppc	RootVeritySig	-	Root Verity Signature Partition (32-bit PowerPC)
+USR_PPC	7d14fec5-cc71-415d-9d6c-06bf0b3c3eaf	usr-ppc	Linux	y	Ppc	Usr	-	/usr Partition (32-bit PowerPC)
+USR_PPC_VERITY	df765d00-270e-49e5-bc75-f47bb2118b09	usr-ppc-verity	Linux	y	Ppc	UsrVerity	-	/usr Verity Partition (32-bit PowerPC)
+USR_PPC_VERITY_SIG	7007891d-d371-4a80-86a4-5cb875b9302e	usr-ppc-verity-sig	Linux	y	Ppc	UsrVeritySig	-	/usr Verity Signature Partition (32-bit PowerPC)
+ROOT_PPC64	912ade1d-a839-4913-8964-a10eee08fbd2	root-ppc64	Linux	y	Ppc64	Root	-	Root Partition (64-bit PowerPC big-endian)
+ROOT_PPC64_VERITY	9225a9a3-3c19-4d89-b4f6-eeff88f17631	root-ppc64-verity	Linux	y	Ppc64	RootVerity	-	Root Verity Partition (64-bit PowerPC big-endian)
+ROOT_PPC64_VERITY_SIG	f5e2c20c-45b2-4ffa-bce9-2a60737e1aaf	root-ppc64-verity-sig	Linux	y	Ppc64	RootVeritySig	-	Root Verity Signature Partition (64-bit PowerPC big-endian)
+USR_PPC64	2c9739e2-f068-46b3-9fd0-01c5a9afbcca	usr-ppc64	Linux	y	Ppc64	Usr	-	/usr Partition (64-bit PowerPC big-endian)
+USR_PPC64_VERITY	bdb528a5-a259-475f-a87d-da53fa736a07	usr-ppc64-verity	Linux	y	Ppc64	UsrVerity	-	/usr Verity Partition (64-bit PowerPC big-endian)
+USR_PPC64_VERITY_SIG	0b888863-d7f8-4d9e-9766-239fce4d58af	usr-ppc64-verity-sig	Linux	y	Ppc64	UsrVeritySig	-	/usr Verity Signature Partition (64-bit PowerPC big-endian)
+ROOT_PPC64_LE	c31c45e6-3f39-412e-80fb-4809c4980599	root-ppc64-le	Linux	y	Ppc64Le	Root	-	Root Partition (64-bit PowerPC little-endian)
+ROOT_PPC64_LE_VERITY	906bd944-4589-4aae-a4e4-dd983917446a	root-ppc64-le-verity	Linux	y	Ppc64Le	RootVerity	-	Root Verity Partition (64-bit PowerPC little-endian)
+ROOT_PPC64_LE_VERITY_SIG	d4a236e7-e873-4c07-bf1d-bf6cf7f1c3c6	root-ppc64-le-verity-sig	Linux	y	Ppc64Le	RootVeritySig	-	Root Verity Signature Partition (64-bit PowerPC little-endian)
+USR_PPC64_LE	15bb03af-77e7-4d4a-b12b-c0d084f7491c	usr-ppc64-le	Linux	y	Ppc64Le	Usr	-	/usr Partition (64-bit PowerPC little-endian)
+USR_PPC64_LE_VERITY	ee2b9983-21e8-4153-86d9-b6901a54d1ce	usr-ppc64-le-verity	Linux	y	Ppc64Le	UsrVerity	-	/usr Verity Partition (64-bit PowerPC little-endian)
+USR_PPC64_LE_VERITY_SIG	c8bfbd1e-268e-4521-8bba-bf314c399557	usr-ppc64-le-verity-sig	Linux	y	Ppc64Le	UsrVeritySig	-	/usr Verity Signature Partition (64-bit PowerPC little-endian)
+ROOT_RISCV32	60d5a7fe-8e7d-435c-b714-3dd8162144e1	root-riscv32	Linux	y	RiscV32	Root	-	Root Partition (RISC-V 32-bit)
+ROOT_RISCV32_VERITY	ae0253be-1167-4007-ac68-43926c14c5de	root-riscv32-verity	Linux	y	RiscV32	RootVerity	-	Root Verity Partition (RISC-V 32-bit)
+ROOT_RISCV32_VERITY_SIG	3a112a75-8729-4380-b4cf-764d79934448	root-riscv32-verity-sig	Linux	y	RiscV32	RootVeritySig	-	Root Verity Signature Partition (RISC-V 32-bit)
+USR_RISCV32	b933fb22-5c3f-4f91-af90-e2bb0fa50702	usr-riscv32	Linux	y	RiscV32	Usr	-	/usr Partition (RISC-V 32-bit)
+USR_RISCV32_VERITY	cb1ee4e3-8cd0-4136-a0a4-aa61a32e8730	usr-riscv32-verity	Linux	y	RiscV32	UsrVerity	-	/usr Verity Partition (RISC-V 32-bit)
+USR_RISCV32_VERITY_SIG	c3836a13-3137-45ba-b583-b16c50fe5eb4	usr-riscv32-verity-sig	Linux	y	RiscV32	UsrVeritySig	-	/usr Verity Signature Partition (RISC-V 32-bit)
+ROOT_RISCV64	72ec70a6-cf74-40e6-bd49-4bda08e8f224	root-riscv64	Linux	y	RiscV64	Root	-	Root Partition (RISC-V 64-bit)
+ROOT_RISCV64_VERITY	b6ed5582-440b-4209-b8da-5ff7c419ea3d	root-riscv64-verity	Linux	y	RiscV64	RootVerity	-	Root Verity Partition (RISC-V 64-bit)
+ROOT_RISCV64_VERITY_SIG	efe0f087-ea8d-4469-821a-4c2a96a8386a	root-riscv64-verity-sig	Linux	y	RiscV64	RootVeritySig	-	Root Verity Signature Partition (RISC-V 64-bit)
+USR_RISCV64	beaec34b-8442-439b-a40b-984381ed097d	usr-riscv64	Linux	y	RiscV64	Usr	-	/usr Partition (RISC-V 64-bit)
+USR_RISCV64_VERITY	8f1056be-9b05-47c4-81d6-be53128e5b54	usr-riscv64-verity	Linux	y	RiscV64	UsrVerity	-	/usr Verity Partition (RISC-V 64-bit)
+USR_RISCV64_VERITY_SIG	d2f9000a-7a18-453f-b5cd-4d32f77a7b32	usr-riscv64-verity-sig	Linux	y	RiscV64	UsrVeritySig	-	/usr Verity Signature Partition (RISC-V 64-bit)
+ROOT_S390	08a7acea-624c-4a20-91e8-6e0fa67d23f9	root-s390	Linux	y	S390	Root	-	Root Partition (s390)
+ROOT_S390_VERITY	7ac63b47-b25c-463b-8df8-b4a94e6c90e1	root-s390-verity	Linux	y	S390	RootVerity	-	Root Verity Partition (s390)
+ROOT_S390_VERITY_SIG	3482388e-4254-435a-a241-766a065f9960	root-s390-verity-sig	Linux	y	S390	RootVeritySig	-	Root Verity Signature Partition (s390)
+USR_S390	cd0f869b-d0fb-4ca0-b141-9ea87cc78d66	usr-s390	Linux	y	S390	Usr	-	/usr Partition (s390)
+USR_S390_VERITY	b663c618-e7bc-4d6d-90aa-11b756bb1797	usr-s390-verity	Linux	y	S390	UsrVerity	-	/usr Verity Partition (s390)
+USR_S390_VERITY_SIG	17440e4f-a8d0-467f-a46e-3912ae6ef2c5	usr-s390-verity-sig	Linux	y	S390	UsrVeritySig	-	/usr Verity Signature Partition (s390)
+ROOT_S390X	5eead9a9-fe09-4a1e-a1d7-520d00531306	root-s390x	Linux	y	S390x	Root	-	Root Partition (s390x)
+ROOT_S390X_VERITY	b325bfbe-c7be-4ab8-8357-139e652d2f6b	root-s390x-verity	Linux	y	S390x	RootVerity	-	Root Verity Partition (s390x)
+ROOT_S390X_VERITY_SIG	c80187a5-73a3-491a-901a-017c3fa953e9	root-s390x-verity-sig	Linux	y	S390x	RootVeritySig	-	Root Verity Signature Partition (s390x)
+USR_S390X	8a4f5770-50aa-4ed3-874a-99b710db6fea	usr-s390x	Linux	y	S390x	Usr	-	/usr Partition (s390x)
+USR_S390X_VERITY	31741cc4-1a2a-4111-a581-e00b447d2d06	usr-s390x-verity	Linux	y	S390x	UsrVerity	-	/usr Verity Partition (s390x)
+USR_S390X_VERITY_SIG	3f324816-667b-46ae-86ee-9b0c0c6c11b4	usr-s390x-verity-sig	Linux	y	S390x	UsrVeritySig	-	/usr Verity Signature Partition (s390x)
+ROOT_TILEGX	c50cdd70-3862-4cc3-90e1-809a8c93ee2c	root-tilegx	Linux	y	TileGx	Root	-	Root Partition (TILE-Gx)
+ROOT_TILEGX_VERITY	966061ec-28e4-4b2e-b4a5-1f0a825a1d84	root-tilegx-verity	Linux	y	TileGx	RootVerity	-	Root Verity Partition (TILE-Gx)
+ROOT_TILEGX_VERITY_SIG	b3671439-97b0-4a53-90f7-2d5a8f3ad47b	root-tilegx-verity-sig	Linux	y	TileGx	RootVeritySig	-	Root Verity Signature Partition (TILE-Gx)
+USR_TILEGX	55497029-c7c1-44cc-aa39-815ed1558630	usr-tilegx	Linux	y	TileGx	Usr	-	/usr Partition (TILE-Gx)
+USR_TILEGX_VERITY	2fb4bf56-07fa-42da-8132-6b139f2026ae	usr-tilegx-verity	Linux	y	TileGx	UsrVerity	-	/usr Verity Partition (TILE-Gx)
+USR_TILEGX_VERITY_SIG	4ede75e2-6ccc-4cc8-b9c7-70334b087510	usr-tilegx-verity-sig	Linux	y	TileGx	UsrVeritySig	-	/usr Verity Signature Partition (TILE-Gx)
+ROOT_X86	44479540-f297-41b2-9af7-d131d5f0458a	root-x86	Linux	y	X86	Root	-	Root Partition (x86)
+ROOT_X86_VERITY	d13c5d3b-b5d1-422a-b29f-9454fdc89d76	root-x86-verity	Linux	y	X86	RootVerity	-	Root Verity Partition (x86)
+ROOT_X86_VERITY_SIG	5996fc05-109c-48de-808b-23fa0830b676	root-x86-verity-sig	Linux	y	X86	RootVeritySig	-	Root Verity Signature Partition (x86)
+USR_X86	75250d76-8cc6-458e-bd66-bd47cc81a812	usr-x86	Linux	y	X86	Usr	-	/usr Partition (x86)
+USR_X86_VERITY	8f461b0d-14ee-4e81-9aa9-049b6fb97abd	usr-x86-verity	Linux	y	X86	UsrVerity	-	/usr Verity Partition (x86)
+USR_X86_VERITY_SIG	974a71c0-de41-43c3-be5d-5c5ccd1ad2c0	usr-x86-verity-sig	Linux	y	X86	UsrVeritySig	-	/usr Verity Signature Partition (x86)
+ROOT_X86_64	4f68bce3-e8cd-4db1-96e7-fbcaf984b709	root-x86-64	Linux	y	X86_64	Root	-	Root Partition (x86-64)
+ROOT_X86_64_VERITY	2c7357ed-ebd2-46d9-aec1-23d437ec2bf5	root-x86-64-verity	Linux	y	X86_64	RootVerity	-	Root Verity Partition (x86-64)
+ROOT_X86_64_VERITY_SIG	41092b05-9fc8-4523-994f-2def0408b176	root-x86-64-verity-sig	Linux	y	X86_64	RootVeritySig	-	Root Verity Signature Partition (x86-64)
+USR_X86_64	8484680c-9521-48c6-9c11-b0720656f69e	usr-x86-64	Linux	y	X86_64	Usr	-	/usr Partition (x86-64)
+USR_X86_64_VERITY	77ff5f63-e7b6-4633-acf4-1565b864c0e6	usr-x86-64-verity	Linux	y	X86_64	UsrVerity	-	/usr Verity Partition (x86-64)
+USR_X86_64_VERITY_SIG	e7bb33fb-06cf-4e81-8273-e543b413e2e2	usr-x86-64-verity-sig	Linux	y	X86_64	UsrVeritySig	-	/usr Verity Signature Partition (x86-64)
+ESP	c12a7328-f81f-11d2-ba4b-00a0c93ec93b	esp	Any	y	-	-	efi	EFI System Partition
+XBOOTLDR	bc13c2ff-59e6-4262-a352-b275fd6f7172	xbootldr	Linux	y	-	-	linux-extended-boot	Extended Boot Loader Partition
+SWAP	0657fd6d-a4ab-43c4-84e5-0933c84b4f4f	swap	Linux	y	-	-	-	Swap Partition
+HOME	933ac7e1-2eb4-4f13-b844-0e14e2aef915	home	Linux	y	-	-	-	Home Partition (/home)
+SRV	3b8f8425-20e0-4f3b-907f-1a25a76f98e8	srv	Linux	y	-	-	-	Server Data Partition (/srv)
+VAR	4d21b016-b534-45c2-a9fb-5c16e091fd2d	var	Linux	y	-	-	-	Variable Data Partition (/var)
+TMP	7ec6f557-3bc5-4aca-b293-16ef5df639d1	tmp	Linux	y	-	-	-	Temporary Data Partition (/var/tmp)
+USER_HOME	773f91ef-66d4-49b5-bd83-d683bf40ad16	user-home	Linux	y	-	-	-	Per-user Home Partition
+LINUX_GENERIC	0fc63daf-8483-4772-8e79-3d69d8477de4	linux-generic	Linux	y	-	-	linux-filesystem,linux-data	Generic Linux Data Partition
+UNUSED	00000000-0000-0000-0000-000000000000	unused	Any	n	-	-	-	Unused Entry
+MBR_PARTITION_SCHEME	024dee41-33e7-11d3-9d69-0008c781f39f	mbr-partition-scheme	Any	n	-	-	-	MBR Partition Scheme
+BIOS_BOOT	21686148-6449-6e6f-744e-656564454649	bios-boot	Any	n	-	-	-	BIOS Boot Partition
+INTEL_FAST_FLASH	d3bfe2de-3daf-11df-ba40-e3a556d89593	intel-fast-flash	Any	n	-	-	intel-rapid-start	Intel Fast Flash (iFFS) Partition
+SONY_BOOT	f4019732-066e-4e12-8273-346c5641494f	sony-boot	Any	n	-	-	-	Sony Boot Partition
+LENOVO_BOOT	bfbfafe7-a34f-448a-9a5b-6213eb736c22	lenovo-boot	Any	n	-	-	-	Lenovo Boot Partition
+MICROSOFT_RESERVED	e3c9e316-0b5c-4db8-817d-f92df00215ae	microsoft-reserved	Windows	n	-	-	msr	Microsoft Reserved Partition
+MICROSOFT_BASIC_DATA	ebd0a0a2-b9e5-4433-87c0-68b6b72699c7	microsoft-basic-data	Windows	n	-	-	windows-basic-data	Basic Data Partition
+WINDOWS_LDM_METADATA	5808c8aa-7e8f-42e0-85d2-e1e90434cfb3	windows-ldm-metadata	Windows	n	-	-	-	Logical Disk Manager Metadata Partition
+WINDOWS_LDM_DATA	af9b60a0-1431-4f62-bc68-3311714a69ad	windows-ldm-data	Windows	n	-	-	-	Logical Disk Manager Data Partition
+WINDOWS_RECOVERY	de94bba4-06d1-4d40-a16a-bfd50179d6ac	windows-recovery	Windows	n	-	-	-	Windows Recovery Environment
+IBM_GPFS	37affc90-ef7d-4e96-91c3-2d7ae055b174	ibm-gpfs	Any	n	-	-	-	IBM General Parallel File System Partition
+WINDOWS_STORAGE_SPACES	e75caf8f-f680-4cee-afa3-b001e56efc2d	windows-storage-spaces	Windows	n	-	-	-	Storage Spaces Partition
+HPUNIX_DATA	75894c1e-3aeb-11d3-b7c1-7b03a0000000	hpunix-data	HpUnix	n	-	-	-	HP Unix Data Partition
+HPUNIX_SERVICE	e2a1e728-32e3-11d6-a682-7b03a0000000	hpunix-service	HpUnix	n	-	-	-	HP Unix Service Partition
+LINUX_RAID	a19d880f-05fc-4d3b-a006-743f0f84911e	linux-raid	Linux	n	-	-	-	Linux RAID Partition
+LINUX_LVM	e6d6d379-f507-44c2-a23c-238f2a3df928	linux-lvm	Linux	n	-	-	-	Linux Logical Volume Manager Partition
+LINUX_DMCRYPT	7ffec5c9-2d00-49b7-8941-3ea10a5586b7	linux-dmcrypt	Linux	n	-	-	-	Linux Plain dm-crypt Partition
+LINUX_LUKS	ca7d7ccb-63ed-4c53-861c-1742536059cc	linux-luks	Linux	n	-	-	-	Linux LUKS Partition
+LINUX_RESERVED	8da63339-0007-60c0-c436-083ac8230908	linux-reserved	Linux	n	-	-	-	Linux Reserved
+FREEBSD_DATA	516e7cb4-6ecf-11d6-8ff8-00022d09712b	freebsd-data	FreeBsd	n	-	-	freebsd-disklabel	FreeBSD Data Partition
+FREEBSD_BOOT	83bd6b9d-7f41-11dc-be0b-001560b84f0f	freebsd-boot	FreeBsd	n	-	-	-	FreeBSD Boot Partition
+FREEBSD_SWAP	516e7cb5-6ecf-11d6-8ff8-00022d09712b	freebsd-swap	FreeBsd	n	-	-	-	FreeBSD Swap Partition
+FREEBSD_UFS	516e7cb6-6ecf-11d6-8ff8-00022d09712b	freebsd-ufs	FreeBsd	n	-	-	-	FreeBSD Unix File System (UFS) Partition
+FREEBSD_VINUM	516e7cb8-6ecf-11d6-8ff8-00022d09712b	freebsd-vinum	FreeBsd	n	-	-	-	FreeBSD Vinum Volume Manager Partition
+FREEBSD_ZFS	516e7cba-6ecf-11d6-8ff8-00022d09712b	freebsd-zfs	FreeBsd	n	-	-	-	FreeBSD ZFS Partition
+DRAGONFLY_LABEL64	3d48ce54-1d16-11dc-8696-01301bb8a9f5	dragonfly-label64	DragonFlyBsd	n	-	-	dragonfly-data	DragonFly BSD disklabel64
+MACOS_HFSPLUS	48465300-0000-11aa-aa11-00306543ecac	macos-hfsplus	MacOs	n	-	-	-	Apple Hierarchical File System Plus (HFS+) Partition
+MACOS_UFS	55465300-0000-11aa-aa11-00306543ecac	macos-ufs	MacOs	n	-	-	-	Apple UFS
+SOLARIS_USR	6a898cc3-1dd2-11b2-99a6-080020736631	solaris-usr	Solaris	n	-	-	macos-zfs,apple-zfs	Solaris /usr Partition / Apple ZFS
+MACOS_RAID	52414944-0000-11aa-aa11-00306543ecac	macos-raid	MacOs	n	-	-	-	Apple RAID Partition
+MACOS_RAID_OFFLINE	52414944-5f4f-11aa-aa11-00306543ecac	macos-raid-offline	MacOs	n	-	-	-	Apple RAID Partition, offline
+MACOS_RECOVERY	426f6f74-0000-11aa-aa11-00306543ecac	macos-recovery	MacOs	n	-	-	macos-boot,apple-boot	Apple Boot Partition (Recovery HD)
+MACOS_LABEL	4c616265-6c00-11aa-aa11-00306543ecac	macos-label	MacOs	n	-	-	-	Apple Label
+MACOS_TV_RECOVERY	5265636f-7665-11aa-aa11-00306543ecac	macos-tv-recovery	MacOs	n	-	-	-	Apple TV Recovery Partition
+MACOS_CORE	53746f72-6167-11aa-aa11-00306543ecac	macos-core	MacOs	n	-	-	-	Apple Core Storage Partition
+MACOS_SOFTRAID_STATUS	b6fa30da-92d2-4a9a-96f1-871ec6486200	macos-softraid-status	MacOs	n	-	-	-	SoftRAID Status
+MACOS_SOFTRAID_SCRATCH	2e313465-19b9-463f-8126-8a7993773801	macos-softraid-scratch	MacOs	n	-	-	-	SoftRAID Scratch
+MACOS_SOFTRAID_VOLUME	fa709c7e-65b1-4593-bfd5-e71d61de9b02	macos-softraid-volume	MacOs	n	-	-	-	SoftRAID Volume
+MACOS_APFS	7c3457ef-0000-11aa-aa11-00306543ecac	macos-apfs	MacOs	n	-	-	-	Apple APFS
+SOLARIS_BOOT	6a82cb45-1dd2-11b2-99a6-080020736631	solaris-boot	Solaris	n	-	-	-	Solaris Boot Partition
+SOLARIS_ROOT	6a85cf4d-1dd2-11b2-99a6-080020736631	solaris-root	Solaris	n	-	-	-	Solaris Root Partition
+SOLARIS_SWAP	6a87c46f-1dd2-11b2-99a6-080020736631	solaris-swap	Solaris	n	-	-	-	Solaris Swap Partition
+SOLARIS_BACKUP	6a8b642b-1dd2-11b2-99a6-080020736631	solaris-backup	Solaris	n	-	-	-	Solaris Backup Partition
+SOLARIS_VAR	6a8ef2e9-1dd2-11b2-99a6-080020736631	solaris-var	Solaris	n	-	-	-	Solaris /var Partition
+SOLARIS_HOME	6a90ba39-1dd2-11b2-99a6-080020736631	solaris-home	Solaris	n	-	-	-	Solaris /home Partition
+SOLARIS_ALT	6a9283a5-1dd2-11b2-99a6-080020736631	solaris-alt	Solaris	n	-	-	-	Solaris Alternate Sector
+SOLARIS_RESERVED1	6a945a3b-1dd2-11b2-99a6-080020736631	solaris-reserved1	Solaris	n	-	-	-	Solaris Reserved 1
+SOLARIS_RESERVED2	6a9630d1-1dd2-11b2-99a6-080020736631	solaris-reserved2	Solaris	n	-	-	-	Solaris Reserved 2
+SOLARIS_RESERVED3	6a980767-1dd2-11b2-99a6-080020736631	solaris-reserved3	Solaris	n	-	-	-	Solaris Reserved 3
+SOLARIS_RESERVED4	6a96237f-1dd2-11b2-99a6-080020736631	solaris-reserved4	Solaris	n	-	-	-	Solaris Reserved 4
+SOLARIS_RESERVED5	6a8d2ac7-1dd2-11b2-99a6-080020736631	solaris-reserved5	Solaris	n	-	-	-	Solaris Reserved 5
+NETBSD_SWAP	49f48d32-b10e-11dc-b99b-0019d1879648	netbsd-swap	NetBsd	n	-	-	-	NetBSD Swap Partition
+NETBSD_FFS	49f48d5a-b10e-11dc-b99b-0019d1879648	netbsd-ffs	NetBsd	n	-	-	-	NetBSD FFS Partition
+NETBSD_LFS	49f48d82-b10e-11dc-b99b-0019d1879648	netbsd-lfs	NetBsd	n	-	-	-	NetBSD LFS Partition
+NETBSD_RAID	49f48daa-b10e-11dc-b99b-0019d1879648	netbsd-raid	NetBsd	n	-	-	-	NetBSD RAID Partition
+NETBSD_CONCAT	2db519c4-b10f-11dc-b99b-0019d1879648	netbsd-concat	NetBsd	n	-	-	-	NetBSD Concatenated Partition
+NETBSD_ENCRYPTED	2db519ec-b10f-11dc-b99b-0019d1879648	netbsd-encrypted	NetBsd	n	-	-	-	NetBSD Encrypted Partition
+CHROME_KERNEL	fe3a2a5d-4f32-41a7-b725-accc3285a309	chrome-kernel	Chrome	n	-	-	-	ChromeOS Kernel
+CHROME_ROOTFS	3cb8e202-3b7e-47dd-8a3c-7ff2a13cfcec	chrome-rootfs	Chrome	n	-	-	-	ChromeOS rootfs
+CHROME_FUTURE	2e0a753d-9e48-43b0-8337-b15192cb1b5e	chrome-future	Chrome	n	-	-	-	ChromeOS Future Use
+CHROME_RWFW	cab6e88e-abf3-4102-a07a-d4bb9be3c1d3	chrome-rwfw	Chrome	n	-	-	-	ChromeOS Firmware
+COREOS_USR	5dfbf5f4-2848-4bac-aa5e-0d9a20b745a6	coreos-usr	CoreOs	n	-	-	-	CoreOS /usr partition (coreos-usr)
+COREOS_ROOTFS_RESIZE	3884dd41-8582-4404-b9a8-e9b84f2df50e	coreos-rootfs-resize	CoreOs	n	-	-	coreos-resize	CoreOS Resizable rootfs (coreos-resize)
+COREOS_OEM	c95dc21a-df0e-4340-8d7b-26cbfa9a03e0	coreos-oem	CoreOs	n	-	-	coreos-reserved	CoreOS OEM customizations (coreos-reserved)
+COREOS_ROOT_RAID	be9067b9-ea49-4f15-b4f6-f36f8c9e1818	coreos-root-raid	CoreOs	n	-	-	-	CoreOS Root filesystem on RAID (coreos-root-raid)
+HAIKU_BFS	42465331-3ba3-10f1-802a-4861696b7521	haiku-bfs	Haiku	n	-	-	-	Haiku BFS
+MIDNIGHTBSD_BOOT	85d5e45e-237c-11e1-b4b3-e89a8f7fc3a7	midnightbsd-boot	MidnightBsd	n	-	-	-	MidnightBSD Boot Partition
+MIDNIGHTBSD_DATA	85d5e45a-237c-11e1-b4b3-e89a8f7fc3a7	midnightbsd-data	MidnightBsd	n	-	-	-	MidnightBSD Data Partition
+MIDNIGHTBSD_SWAP	85d5e45b-237c-11e1-b4b3-e89a8f7fc3a7	midnightbsd-swap	MidnightBsd	n	-	-	-	MidnightBSD Swap Partition
+MIDNIGHTBSD_UFS	0394ef8b-237e-11e1-b4b3-e89a8f7fc3a7	midnightbsd-ufs	MidnightBsd	n	-	-	-	MidnightBSD Unix File System (UFS) Partition
+MIDNIGHTBSD_VINUM	85d5e45c-237c-11e1-b4b3-e89a8f7fc3a7	midnightbsd-vinum	MidnightBsd	n	-	-	-	MidnightBSD Vinum Volume Manager Partition
+MIDNIGHTBSD_ZFS	85d5e45d-237c-11e1-b4b3-e89a8f7fc3a7	midnightbsd-zfs	MidnightBsd	n	-	-	-	MidnightBSD ZFS Partition
+CEPH_JOURNAL	45b0969e-9b03-4f30-b4c6-b4b80ceff106	ceph-journal	Ceph	n	-	-	-	Ceph Journal
+CEPH_CRYPT_JOURNAL	45b0969e-9b03-4f30-b4c6-5ec00ceff106	ceph-crypt-journal	Ceph	n	-	-	-	Ceph dm-crypt Encrypted Journal
+CEPH_OSD	4fbd7e29-9d25-41b8-afd0-062c0ceff05d	ceph-osd	Ceph	n	-	-	-	Ceph OSD
+CEPH_CRYPT	4fbd7e29-9d25-41b8-afd0-5ec00ceff05d	ceph-crypt	Ceph	n	-	-	-	Ceph dm-crypt OSD
+CEPH_DISK_CREATION	89c57f98-2fe5-4dc0-89c1-f3ad0ceff2be	ceph-disk-creation	Ceph	n	-	-	-	Ceph Disk In Creation
+CEPH_CRYPT_CREATION	89c57f98-2fe5-4dc0-89c1-5ec00ceff2be	ceph-crypt-creation	Ceph	n	-	-	-	Ceph dm-crypt Disk In Creation
+OPENBSD_DATA	824cc7a0-36a8-11e3-890a-952519ad3f61	openbsd-data	OpenBsd	n	-	-	openbsd-disklabel	OpenBSD Data Partition
+QNX_FS	cef5a9ad-73bc-4601-89f3-cdeeeee321a1	qnx-fs	Qnx	n	-	-	-	QNX Power-safe (QNX6) File System
+PLAN9_PART	c91818f9-8025-47af-89d2-f030d7000c2c	plan9-part	Plan9	n	-	-	-	Plan 9 Partition
+VMWARE_COREDUMP	9d275380-40ad-11db-bf97-000c2911d1b8	vmware-coredump	VMware	n	-	-	-	VMware vmkcore (coredump partition)
+VMWARE_VMFS	aa31e02a-400f-11db-9590-000c2911d1b8	vmware-vmfs	VMware	n	-	-	-	VMware VMFS Filesystem Partition
+VMWARE_RESERVED	9198effc-31c0-11db-8f78-000c2911d1b8	vmware-reserved	VMware	n	-	-	-	VMware Reserved
+ANDROID_BOOTLOADER	2568845d-2332-4675-bc39-8fa5a4748d15	android-bootloader	Android	n	-	-	-	Android Bootloader
+ANDROID_BOOTLOADER2	114eaffe-1552-4022-b26e-9b053604cf84	android-bootloader2	Android	n	-	-	-	Android Bootloader2
+ANDROID_BOOT	49a4d17f-93a3-45c1-a0de-f50b2ebe2599	android-boot	Android	n	-	-	-	Android Boot
+ANDROID_RECOVERY	4177c722-9e92-4aab-8644-43502bfd5506	android-recovery	Android	n	-	-	-	Android Recovery
+ANDROID_MISC	ef32a33b-a409-486c-9141-9ffb711f6266	android-misc	Android	n	-	-	-	Android Misc
+ANDROID_META	20ac26be-20b7-11e3-84c5-6cfdb94711e9	android-meta	Android	n	-	-	-	Android Metadata
+ANDROID_SYSTEM	38f428e6-d326-425d-9140-6e0ea133647c	android-system	Android	n	-	-	-	Android System
+ANDROID_CACHE	a893ef21-e428-470a-9e55-0668fd91a2d9	android-cache	Android	n	-	-	-	Android Cache
+ANDROID_DATA	dc76dda9-5ac1-491c-af42-a82591580c0d	android-data	Android	n	-	-	-	Android Data
+ANDROID_PERSISTENT	ebc597d0-2053-4b15-8b64-e0aac75f4db1	android-persistent	Android	n	-	-	-	Android Persistent
+ANDROID_FACTORY	8f68cc74-c5e5-48da-be91-a0c8c15e9c80	android-factory	Android	n	-	-	-	Android Factory
+ANDROID_FASTBOOT	767941d0-2085-11e3-ad3b-6cfdb94711e9	android-fastboot	Android	n	-	-	-	Android Fastboot/Tertiary
+ANDROID_OEM	ac6d7924-eb71-4df8-b48d-e267b27148ff	android-oem	Android	n	-	-	-	Android OEM
+ONIE_BOOT	7412f7d5-a156-4b13-81dc-867174929325	onie-boot	Onie	n	-	-	-	ONIE Boot
+ONIE_CONFIG	d4e6e2cd-4469-46f3-b5cb-1bff57afc149	onie-config	Onie	n	-	-	-	ONIE Config
+PPC_BOOT	9e1a2d38-c612-4316-aa26-8b49521e5a8b	ppc-boot	PowerPc	n	-	-	-	PowerPC PReP Boot
+ATARI_DATA	734e5afe-f61a-11e6-bc64-92361f002671	atari-data	Atari	n	-	-	-	Atari Basic Data Partition (GEM, BGM, F32)
+MACOS_SILICON_BOOT	69646961-6700-11aa-aa11-00306543ecac	macos-silicon-boot	MacOs	n	-	-	-	Apple Silicon Boot Partition
+MACOS_SILICON_RECOVERY	52637672-7900-11aa-aa11-00306543ecac	macos-silicon-recovery	MacOs	n	-	-	-	Apple Silicon Recovery Partition
+CHROME_MINIOS	09845860-705f-4bb5-b16c-8a8a099caf52	chrome-minios	Chrome	n	-	-	-	ChromeOS miniOS
+CHROME_HIBERNATE	3f0f8318-f146-4e6b-8222-c28c8f02e0d5	chrome-hibernate	Chrome	n	-	-	-	ChromeOS Hibernate
+VMWARE_VSAN	381cfccc-7288-11e0-92ee-000c2911d0b2	vmware-vsan	VMware	n	-	-	-	VMware Virtual SAN
+HIFIVE_FSBL	5b193300-fc78-40cd-8002-e86c45580b47	hifive-fsbl	Any	n	-	-	-	SiFive HiFive First Stage Boot Loader
+HIFIVE_BBL	2e54b353-1271-4842-806f-e436d6af6985	hifive-bbl	Any	n	-	-	-	SiFive HiFive Berkeley Boot Loader
+MARVELL_ARMADA_BOOT	6828311a-ba55-42a4-bcde-a89bb5edecae	marvell-armada-boot	Any	n	-	-	-	Marvell Armada 3700 Boot Partition
+DRAGONFLY_LABEL32	9d087404-1ca5-11dc-8817-01301bb8a9f5	dragonfly-label32	DragonFlyBsd	n	-	-	-	DragonFly BSD disklabel32
+DRAGONFLY_SWAP	9d58fdbd-1ca5-11dc-8817-01301bb8a9f5	dragonfly-swap	DragonFlyBsd	n	-	-	-	DragonFly BSD Swap
+DRAGONFLY_UFS1	9d94ce7c-1ca5-11dc-8817-01301bb8a9f5	dragonfly-ufs1	DragonFlyBsd	n	-	-	-	DragonFly BSD UFS1
+DRAGONFLY_VINUM	9dd4478f-1ca5-11dc-8817-01301bb8a9f5	dragonfly-vinum	DragonFlyBsd	n	-	-	-	DragonFly BSD Vinum
+DRAGONFLY_CCD	dbd5211b-1ca5-11dc-8817-01301bb8a9f5	dragonfly-ccd	DragonFlyBsd	n	-	-	-	DragonFly BSD Concatenated Disk
+DRAGONFLY_LEGACY	bd215ab2-1d16-11dc-8696-01301bb8a9f5	dragonfly-legacy	DragonFlyBsd	n	-	-	-	DragonFly BSD Legacy
+DRAGONFLY_HAMMER	61dc63ac-6e38-11dc-8513-01301bb8a9f5	dragonfly-hammer	DragonFlyBsd	n	-	-	-	DragonFly BSD HAMMER
+DRAGONFLY_HAMMER2	5cbb9ad1-862d-11dc-a94d-01301bb8a9f5	dragonfly-hammer2	DragonFlyBsd	n	-	-	-	DragonFly BSD HAMMER2
+UBOOT_ENV	3de21764-95bd-54bd-a5c3-4abe786f38a8	uboot-env	Any	n	-	-	-	U-Boot Environment
+ATARI_RAW	35540011-b055-499f-842d-c69aeca357b7	atari-raw	Atari	n	-	-	-	Atari TOS Raw Data (XHDI)
+MINIX_FS	481b2a38-0561-420b-b72a-f1c4988efc16	minix-fs	Minix	n	-	-	-	Minix Filesystem
+MICROSOFT_STORAGE_REPLICA	558d43c5-a1ac-43c0-aac8-d1472b2923d1	microsoft-storage-replica	Windows	n	-	-	-	Microsoft Storage Replica
+ARCAOS_TYPE1	90b6ff38-b98f-4358-a21f-48f35b4a8ad3	arcaos-type1	ArcaOs	n	-	-	-	ArcaOS Type 1
+SPDK_BLOCK	7c5222bd-8f5d-4087-9c00-bf9843c7b58c	spdk-block	Any	n	-	-	-	SPDK Block Device
+FREEBSD_NANDFS	74ba7dd9-a689-11e1-bd04-00e081286acf	freebsd-nandfs	FreeBsd	n	-	-	-	FreeBSD nandfs
+BAREBOX_STATE	4778ed65-bf42-45fa-9c5b-287a1dc4aab1	barebox-state	Any	n	-	-	-	Barebox Boot Loader State
+VERACRYPT_DATA	8c8f8eff-ac95-4770-814a-21994f2dbc8f	veracrypt-data	Any	n	-	-	-	VeraCrypt Encrypted Data
+ANDROID_VENDOR	c5a0aeec-13ea-11e5-a1b1-001e67ca0c3c	android-vendor	Android	n	-	-	-	Android Vendor
+ANDROID_CONFIG	bd59408b-4514-490d-bf12-9878d963f378	android-config	Android	n	-	-	-	Android Config
+ANDROID_FACTORY_ALT	9fdaa6ef-4b3f-40d2-ba8d-bff16bfb887b	android-factory-alt	Android	n	-	-	-	Android Factory (alt)
+ANDROID_META_ALT	19a710a2-b3ca-11e4-b026-10604b889dcf	android-meta-alt	Android	n	-	-	-	Android Metadata (alt)
+ANDROID_EXT	193d1ea4-b3ca-11e4-b075-10604b889dcf	android-ext	Android	n	-	-	-	Android EXT
+QCOM_SBL1	dea0ba2c-cbdd-4805-b4f9-f428251c3e98	qcom-sbl1	Any	n	-	-	android-sbl1	Qualcomm SBL1
+QCOM_SBL2	8c6b52ad-8a9e-4398-ad09-ae916e53ae2d	qcom-sbl2	Any	n	-	-	android-sbl2	Qualcomm SBL2
+QCOM_SBL3	05e044df-92f1-4325-b69e-374a82e97d6e	qcom-sbl3	Any	n	-	-	android-sbl3	Qualcomm SBL3
+QCOM_APPSBL	400ffdcd-22e0-47e7-9a23-f16ed9382388	qcom-appsbl	Any	n	-	-	android-appsbl	Qualcomm APPSBL
+QCOM_QSEE	a053aa7f-40b8-4b1c-ba08-2f68ac71a4f4	qcom-qsee	Any	n	-	-	android-qsee	Qualcomm QSEE/tz
+QCOM_QHEE	e1a6a689-0c8d-4cc6-b4e8-55a4320fbd8a	qcom-qhee	Any	n	-	-	android-qhee	Qualcomm QHEE/hyp
+QCOM_RPM	098df793-d712-413d-9d4e-89d711772228	qcom-rpm	Any	n	-	-	android-rpm	Qualcomm RPM
+QCOM_WDOG	d4e0d938-b7fa-48c1-9d21-bc5ed5c4b203	qcom-wdog	Any	n	-	-	android-wdog	Qualcomm WDOG debug/sdi
+QCOM_DDR	20a0c19c-286a-42fa-9ce7-f64c3226a794	qcom-ddr	Any	n	-	-	android-ddr	Qualcomm DDR
+QCOM_CDT	a19f205f-ccd8-4b6d-8f1e-2d9bc24cffb1	qcom-cdt	Any	n	-	-	android-cdt	Qualcomm CDT
+QCOM_RAMDUMP	66c9b323-f7fc-48b6-bf96-6f32e335a428	qcom-ramdump	Any	n	-	-	android-ramdump	Qualcomm RAM Dump
+QCOM_SEC	303e6ac3-af15-4c54-9e9b-d9a8fbecf401	qcom-sec	Any	n	-	-	android-sec	Qualcomm SEC
+QCOM_PMIC	c00eef24-7709-43d6-9799-dd2b411e7a3c	qcom-pmic	Any	n	-	-	android-pmic	Qualcomm PMIC
+QCOM_MISC1	82acc91f-357c-4a68-9c8f-689e1b1a23a1	qcom-misc1	Any	n	-	-	android-misc1	Qualcomm Misc 1
+QCOM_MISC2	e2802d54-0545-e8a1-a1e8-c7a3e245acd4	qcom-misc2	Any	n	-	-	android-misc2	Qualcomm Misc 2
+QCOM_DEVINFO	65addcf4-0c5c-4d9a-ac2d-d90b5cbfcd03	qcom-devinfo	Any	n	-	-	android-devinfo	Qualcomm Device Info
+QCOM_APDP	e6e98da2-e22a-4d12-ab33-169e7deaa507	qcom-apdp	Any	n	-	-	android-apdp	Qualcomm APDP
+QCOM_MSADP	ed9e8101-05fa-46b7-82aa-8d58770d200b	qcom-msadp	Any	n	-	-	android-msadp	Qualcomm MSADP
+QCOM_DPO	11406f35-1173-4869-807b-27df71802812	qcom-dpo	Any	n	-	-	android-dpo	Qualcomm DPO
+QCOM_RECOVERY2	9d72d4e4-9958-42da-ac26-bea7a90b0434	qcom-recovery2	Any	n	-	-	android-recovery2	Qualcomm Recovery 2
+QCOM_PERSIST	6c95e238-e343-4ba8-b489-8681ed22ad0b	qcom-persist	Any	n	-	-	android-persist	Qualcomm Persist
+QCOM_MODEM_ST1	ebbeadaf-22c9-e33b-8f5d-0e81686a68cb	qcom-modem-st1	Any	n	-	-	android-modem-st1	Qualcomm Modem ST1
+QCOM_MODEM_ST2	0a288b1f-22c9-e33b-8f5d-0e81686a68cb	qcom-modem-st2	Any	n	-	-	android-modem-st2	Qualcomm Modem ST2
+QCOM_FSC	57b90a16-22c9-e33b-8f5d-0e81686a68cb	qcom-fsc	Any	n	-	-	android-fsc	Qualcomm FSC
+QCOM_FSG1	638ff8e2-22c9-e33b-8f5d-0e81686a68cb	qcom-fsg1	Any	n	-	-	android-fsg1	Qualcomm FSG 1
+QCOM_FSG2	2013373e-1ac4-4131-bfd8-b6a7ac638772	qcom-fsg2	Any	n	-	-	android-fsg2	Qualcomm FSG 2
+QCOM_SSD	2c86e742-745e-4fdd-bfd8-b6a7ac638772	qcom-ssd	Any	n	-	-	android-ssd	Qualcomm SSD
+QCOM_KEYSTORE	de7d4029-0f5b-41c8-ae7e-f6c023a02b33	qcom-keystore	Any	n	-	-	android-keystore	Qualcomm Keystore
+QCOM_ENCRYPT	323ef595-af7a-4afa-8060-97be72841bb9	qcom-encrypt	Any	n	-	-	android-encrypt	Qualcomm Encrypt
+QCOM_EKSST	45864011-cf89-46e6-a445-85262e065604	qcom-eksst	Any	n	-	-	android-eksst	Qualcomm EKSST
+QCOM_RCT	8ed8ae95-597f-4c8a-a5bd-a7ff8e4dfaa9	qcom-rct	Any	n	-	-	android-rct	Qualcomm RCT
+QCOM_SPARE1	df24e5ed-8c96-4b86-b00b-79667dc6de11	qcom-spare1	Any	n	-	-	android-spare1	Qualcomm Spare 1
+QCOM_SPARE2	7c29d3ad-78b9-452e-9deb-d098d542f092	qcom-spare2	Any	n	-	-	android-spare2	Qualcomm Spare 2
+QCOM_SPARE3	379d107e-229e-499d-ad4f-61f5bcf87bd4	qcom-spare3	Any	n	-	-	android-spare3	Qualcomm Spare 3
+QCOM_SPARE4	0dea65e5-a676-4cdf-823c-77568b577ed5	qcom-spare4	Any	n	-	-	android-spare4	Qualcomm Spare 4
+QCOM_RAW_RESOURCES	4627ae27-cfef-48a1-88fe-99c3509ade26	qcom-raw-resources	Any	n	-	-	android-raw-resources	Qualcomm Raw Resources
+QCOM_BOOT2	20117f86-e985-4357-b9ee-374bc1d8487d	qcom-boot2	Any	n	-	-	android-boot2	Qualcomm Boot 2
+QCOM_FOTA	86a7cb80-84e1-408c-99ab-694f1a410fc7	qcom-fota	Any	n	-	-	android-fota	Qualcomm FOTA
+QCOM_SYSTEM2	97d7b011-54da-4835-b3c4-917ad6e73d74	qcom-system2	Any	n	-	-	android-system2	Qualcomm System 2
+QCOM_CACHE2	5594c694-c871-4b5f-90b1-690a6f68e0f7	qcom-cache2	Any	n	-	-	android-cache2	Qualcomm Cache (alt)
+QCOM_USERDATA	1b81e7e6-f50d-419b-a739-2aeef8da3335	qcom-userdata	Any	n	-	-	android-userdata	Qualcomm User Data
+QCOM_LG_FLASHER	98523ec6-90fe-4c67-b50a-0fc59ed6f56d	qcom-lg-flasher	Any	n	-	-	android-lg-flasher	Qualcomm LG Advanced Flasher
+QCOM_BOARD_INFO	7696d5b6-43fd-4664-a228-c563c4a1e8cc	qcom-board-info	Any	n	-	-	android-board-info	Qualcomm Board Info
+QCOM_MFG	0d802d54-058d-4a20-ad2d-c7a362ceacd4	qcom-mfg	Any	n	-	-	android-mfg	Qualcomm MFG
+QCOM_LIMITS	10a0c19c-516a-5444-5ce3-664c3226a794	qcom-limits	Any	n	-	-	android-limits	Qualcomm Limits
+FUCHSIA_BOOTLOADER_ABR	fe8a2634-5e2e-46ba-99e3-3a192091a350	fuchsia-bootloader-abr	Fuchsia	n	-	-	-	Fuchsia Boot Loader (slot A/B/R)
+FUCHSIA_ENCRYPTED_SYSTEM_DATA	d9fd4535-106c-4cec-8d37-dfc020ca87cb	fuchsia-encrypted-system-data	Fuchsia	n	-	-	-	Fuchsia Durable Mutable Encrypted System Data
+FUCHSIA_DURABLE_BOOTLOADER	a409e16b-78aa-4acc-995c-302352621a41	fuchsia-durable-bootloader	Fuchsia	n	-	-	-	Fuchsia Durable Mutable Boot Loader
+FUCHSIA_FACTORY_SYSTEM_DATA	f95d940e-caba-4578-9b93-bb6c90f29d3e	fuchsia-factory-system-data	Fuchsia	n	-	-	-	Fuchsia Factory Read-Only System Data
+FUCHSIA_FACTORY_BOOTLOADER_DATA	10b8dbaa-d2bf-42a9-98c6-a7c5db3701e7	fuchsia-factory-bootloader-data	Fuchsia	n	-	-	-	Fuchsia Factory Read-Only Boot Loader Data
+FUCHSIA_VOLUME_MANAGER	49fd7cb8-df15-4e73-b9d9-992070127f0f	fuchsia-volume-manager	Fuchsia	n	-	-	-	Fuchsia Volume Manager
+FUCHSIA_VBMETA_ABR	421a8bfc-85d9-4d85-acda-b64eec0133e9	fuchsia-vbmeta-abr	Fuchsia	n	-	-	-	Fuchsia Verified Boot Metadata (slot A/B/R)
+FUCHSIA_ZIRCON_ABR	9b37fff6-2e58-466a-983a-f7926d0b04e0	fuchsia-zircon-abr	Fuchsia	n	-	-	-	Fuchsia Zircon Boot Image (slot A/B/R)
+FUCHSIA_SYSTEM	606b000b-b7c7-4653-a7d5-b737332c899d	fuchsia-system	Fuchsia	n	-	-	-	Fuchsia System
+FUCHSIA_DATA	08185f0c-892d-428a-a789-dbeec8f55e6a	fuchsia-data	Fuchsia	n	-	-	-	Fuchsia Data
+FUCHSIA_INSTALL	48435546-4953-2041-494e-5354414c4c52	fuchsia-install	Fuchsia	n	-	-	-	Fuchsia Install
+FUCHSIA_BLOB	2967380e-134c-4cbb-b6da-17e7ce1ca45d	fuchsia-blob	Fuchsia	n	-	-	-	Fuchsia Blob
+FUCHSIA_FVM	41d0e340-57e3-954e-8c1e-17ecac44cff5	fuchsia-fvm	Fuchsia	n	-	-	-	Fuchsia FVM
+FUCHSIA_ZIRCON_A	de30cc86-1f4a-4a31-93c4-66f147d33e05	fuchsia-zircon-a	Fuchsia	n	-	-	-	Fuchsia Zircon Boot Image (slot A)
+FUCHSIA_ZIRCON_B	23cc04df-c278-4ce7-8471-897d1a4bcdf7	fuchsia-zircon-b	Fuchsia	n	-	-	-	Fuchsia Zircon Boot Image (slot B)
+FUCHSIA_ZIRCON_R	a0e5cf57-2def-46be-a80c-a2067c37cd49	fuchsia-zircon-r	Fuchsia	n	-	-	-	Fuchsia Zircon Boot Image (slot R)
+FUCHSIA_SYS_CONFIG	4e5e989e-4c86-11e8-a15b-480fcf35f8e6	fuchsia-sys-config	Fuchsia	n	-	-	-	Fuchsia sys-config
+FUCHSIA_FACTORY_CONFIG	5a3a90be-4c86-11e8-a15b-480fcf35f8e6	fuchsia-factory-config	Fuchsia	n	-	-	-	Fuchsia factory-config
+FUCHSIA_BOOTLOADER	5ece94fe-4c86-11e8-a15b-480fcf35f8e6	fuchsia-bootloader	Fuchsia	n	-	-	-	Fuchsia Boot Loader
+FUCHSIA_GUID_TEST	8b94d043-30be-4871-9dfa-d69556e8c1f3	fuchsia-guid-test	Fuchsia	n	-	-	-	Fuchsia guid-test
+FUCHSIA_VBMETA_A	a13b4d9a-ec5f-11e8-97d8-6c3be52705bf	fuchsia-vbmeta-a	Fuchsia	n	-	-	-	Fuchsia Verified Boot Metadata (slot A)
+FUCHSIA_VBMETA_B	a288abf2-ec5f-11e8-97d8-6c3be52705bf	fuchsia-vbmeta-b	Fuchsia	n	-	-	-	Fuchsia Verified Boot Metadata (slot B)
+FUCHSIA_VBMETA_R	6a2460c3-cd11-4e8b-80a8-12cce268ed0a	fuchsia-vbmeta-r	Fuchsia	n	-	-	-	Fuchsia Verified Boot Metadata (slot R)
+FUCHSIA_MISC	1d75395d-f2c6-476b-a8b7-45cc1c97b476	fuchsia-misc	Fuchsia	n	-	-	-	Fuchsia Misc
+FUCHSIA_EMMC_BOOT1	900b0fc5-90cd-4d4f-84f9-9f8ed579db88	fuchsia-emmc-boot1	Fuchsia	n	-	-	-	Fuchsia emmc-boot1
+FUCHSIA_EMMC_BOOT2	b2b2e8d1-7c10-4ebc-a2d0-4614568260ad	fuchsia-emmc-boot2	Fuchsia	n	-	-	-	Fuchsia emmc-boot2
+CEPH_BLOCK	cafecafe-9b03-4f30-b4c6-b4b80ceff106	ceph-block	Ceph	n	-	-	-	Ceph Block
+CEPH_BLOCK_DB	30cd0809-c2b2-499c-8879-2d6b78529876	ceph-block-db	Ceph	n	-	-	-	Ceph Block DB
+CEPH_BLOCK_WAL	5ce17fce-4087-4169-b7ff-056cc58473f9	ceph-block-wal	Ceph	n	-	-	-	Ceph Block Write-Ahead Log
+CEPH_LOCKBOX	fb3aabf9-d25f-47cc-bf5e-721d1816496b	ceph-lockbox	Ceph	n	-	-	-	Ceph Lockbox for dm-crypt Keys
+CEPH_MPATH_OSD	4fbd7e29-8ae0-4982-bf9d-5a8d867af560	ceph-mpath-osd	Ceph	n	-	-	-	Ceph Multipath OSD
+CEPH_MPATH_JOURNAL	45b0969e-8ae0-4982-bf9d-5a8d867af560	ceph-mpath-journal	Ceph	n	-	-	-	Ceph Multipath Journal
+CEPH_MPATH_BLOCK1	cafecafe-8ae0-4982-bf9d-5a8d867af560	ceph-mpath-block1	Ceph	n	-	-	-	Ceph Multipath Block 1
+CEPH_MPATH_BLOCK2	7f4a666a-16f3-47a2-8445-152ef4d03f6c	ceph-mpath-block2	Ceph	n	-	-	-	Ceph Multipath Block 2
+CEPH_MPATH_BLOCK_DB	ec6d6385-e346-45dc-be91-da2a7c8b3261	ceph-mpath-block-db	Ceph	n	-	-	-	Ceph Multipath Block DB
+CEPH_MPATH_BLOCK_WAL	01b41e1b-002a-453c-9f17-88793989ff8f	ceph-mpath-block-wal	Ceph	n	-	-	-	Ceph Multipath Block Write-Ahead Log
+CEPH_CRYPT_BLOCK	cafecafe-9b03-4f30-b4c6-5ec00ceff106	ceph-crypt-block	Ceph	n	-	-	-	Ceph dm-crypt Block
+CEPH_CRYPT_BLOCK_DB	93b0052d-02d9-4d8a-a43b-33a3ee4dfbc3	ceph-crypt-block-db	Ceph	n	-	-	-	Ceph dm-crypt Block DB
+CEPH_CRYPT_BLOCK_WAL	306e8683-4fe2-4330-b7c0-00a917c16966	ceph-crypt-block-wal	Ceph	n	-	-	-	Ceph dm-crypt Block Write-Ahead Log
+CEPH_LUKS_JOURNAL	45b0969e-9b03-4f30-b4c6-35865ceff106	ceph-luks-journal	Ceph	n	-	-	-	Ceph dm-crypt LUKS Journal
+CEPH_LUKS_BLOCK	cafecafe-9b03-4f30-b4c6-35865ceff106	ceph-luks-block	Ceph	n	-	-	-	Ceph dm-crypt LUKS Block
+CEPH_LUKS_BLOCK_DB	166418da-c469-4022-adf4-b30afd37f176	ceph-luks-block-db	Ceph	n	-	-	-	Ceph dm-crypt LUKS Block DB
+CEPH_LUKS_BLOCK_WAL	86a32090-3647-40b9-bbbd-38d8c573aa86	ceph-luks-block-wal	Ceph	n	-	-	-	Ceph dm-crypt LUKS Block Write-Ahead Log
+CEPH_LUKS_OSD	4fbd7e29-9d25-41b8-afd0-35865ceff05d	ceph-luks-osd	Ceph	n	-	-	-	Ceph dm-crypt LUKS OSD
+AMIGAOS_RDB	3f82eebc-87c9-4097-8165-89d6540557c0	amigaos-rdb	AmigaOs	n	-	-	emu68-amigaos	Emu68/AmigaOS Rigid Disk Block Partition
+WEKA_DATA	993ec906-b4e2-11e7-a205-a0a8cd3ea1de	weka-data	Linux	n	-	-	-	Weka NeuralMesh Data Partition
+WINDOWS_S2D_CACHE	eeff8352-dd2a-44db-ae83-bee1cf7481dc	windows-s2d-cache	Windows	n	-	-	-	Storage Spaces Direct Cache
+WINDOWS_S2D_CACHE_METADATA	03aaa829-ebfc-4e7e-aac9-c4d76c63b24b	windows-s2d-cache-metadata	Windows	n	-	-	-	Storage Spaces Direct Cache Metadata
+NX_EMUMMC	11ca7e00-0000-0000-0000-656d754d4d43	nx-emummc	Any	n	-	-	-	Nintendo Switch emuMMC
